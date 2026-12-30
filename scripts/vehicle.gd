@@ -39,16 +39,46 @@ var handbracke: bool = false
 const EXPLOSION_SCENE = preload("res://assets/explosion/explosion.tscn") # Проверь точный путь в FileSystem!
 var is_exploded: bool = false
 
+var _net_tick := 0
+var _has_net_state := false
+var _net_transform := Transform3D.IDENTITY
+var _net_velocity := Vector3.ZERO
+var _net_steering := 0.0
+
 func _ready() -> void:
 	add_to_group("player_car")
 	if engine_sound:
 		engine_sound.play()
+	if not Network.is_race:
+		return
+	var local := _controls_locally()
+	if local:
+		add_to_group("local_player_car")
+	else:
+		freeze = true
+		var hud := get_node_or_null("ui")
+		if hud:
+			hud.remove_from_group("gui")
+			hud.set_process(false)
+			hud.hide()
+			hud.queue_free()
+		if engine_sound:
+			engine_sound.volume_db = -14.0
+	var cam := get_node_or_null("Camera3D") as Camera3D
+	if cam:
+		cam.current = local
+		cam.set_process(local)
+	_add_nameplate()
 		
 
 func _input(_event: InputEvent) -> void:
 	pass
 
 func _physics_process(delta: float) -> void:
+	if Network.is_race and not _controls_locally():
+		_apply_remote_state(delta)
+		return
+
 	handle_vehicle_control(delta)
 	handle_engine_velocity()
 	handle_anti_roll()
@@ -61,6 +91,11 @@ func _physics_process(delta: float) -> void:
 		steering = 0.0
 		brake = 10.0 # Зажимаем тормоза, чтобы колеса не крутились
 		return
+
+	if Network.is_race:
+		_net_tick += 1
+		if _net_tick % 2 == 0:
+			net_state.rpc(global_transform, linear_velocity, steering)
 		
 func handle_wheel_properties() -> void:
 	for wheel in [front_left_wheel, front_right_wheel, rear_left_wheel, rear_right_wheel]:
@@ -112,6 +147,56 @@ func handle_engine_rev_sound(delta: float) -> void:
 	#engine_sound.pitch_scale = engine_rev
 
 
+func _controls_locally() -> bool:
+	var peer := multiplayer.multiplayer_peer
+	if peer == null:
+		return true
+	if peer.get_connection_status() != MultiplayerPeer.CONNECTION_CONNECTED:
+		return true
+	return is_multiplayer_authority()
+
+
+func _add_nameplate() -> void:
+	var info: Dictionary = Network.players.get(str(get_multiplayer_authority()), {})
+	var label := Label3D.new()
+	label.text = str(info.get("name", "игрок"))
+	label.position = Vector3(0, 2.6, 0)
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.no_depth_test = true
+	label.font_size = 64
+	label.pixel_size = 0.006
+	label.outline_size = 12
+	label.modulate = Color(1, 0.95, 0.8)
+	label.outline_modulate = Color(0, 0, 0)
+	add_child(label)
+
+
+@rpc("any_peer", "unreliable_ordered")
+func net_state(xf: Transform3D, lin_vel: Vector3, steer: float) -> void:
+	if multiplayer.get_remote_sender_id() != get_multiplayer_authority():
+		return
+	_net_transform = xf
+	_net_velocity = lin_vel
+	_net_steering = steer
+	_has_net_state = true
+
+
+func _apply_remote_state(delta: float) -> void:
+	if not _has_net_state:
+		return
+	var weight := clampf(delta * 14.0, 0.0, 1.0)
+	if global_position.distance_to(_net_transform.origin) > 20.0:
+		global_transform = _net_transform
+	else:
+		global_position = global_position.lerp(_net_transform.origin, weight)
+		var from_q := global_basis.get_rotation_quaternion()
+		var to_q := _net_transform.basis.get_rotation_quaternion()
+		global_basis = Basis(from_q.slerp(to_q, weight))
+	steering = lerpf(steering, _net_steering, weight)
+	vehicle_linear_velocity = _net_velocity.length()
+	handle_engine_rev_sound(delta)
+
+
 func explode() -> void:
 	if is_exploded:
 		return
@@ -127,6 +212,8 @@ func explode() -> void:
 		apply_central_impulse(Vector3(0, 800, 0))
 		apply_torque_impulse(Vector3(randf_range(-500, 500), 200, randf_range(-500, 500)))
 		
+	if Network.is_race:
+		return
 	# 3. Замедляем время для эпичности
 	Engine.time_scale = 0.35
 	await get_tree().create_timer(0.35, true, false, true).timeout

@@ -25,6 +25,7 @@ buses/default_bus_layout="uid://drphmvy5t5o8a"
 
 Global="*uid://gkbgomlgwlg2"
 Badges="*uid://h4m6s1yt2dhb"
+Network="*res://scripts/network.gd"
 
 [display]
 

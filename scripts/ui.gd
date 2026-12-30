@@ -15,7 +15,13 @@ var time_left: float = 120.0
 var is_race_finished: bool = false
 
 func _process(_delta: float) -> void:
-	var car := get_tree().get_first_node_in_group(car_group) as VehicleBody3D
+	if Network.is_race:
+		var owner := get_parent()
+		if owner and not owner.is_in_group("local_player_car"):
+			return
+	var car := get_tree().get_first_node_in_group("local_player_car") as VehicleBody3D
+	if car == null:
+		car = get_tree().get_first_node_in_group(car_group) as VehicleBody3D
 	if car and km_label:
 		var kmh := int(round(car.linear_velocity.length() * speed_multiplier))
 		km_label.text = str(kmh)
@@ -76,7 +82,9 @@ func _on_time_up() -> void:
 				Badges.unlock("не нашел путь")
 	if mango:
 		mango.hide()
-	var car := get_tree().get_first_node_in_group(car_group)
+	var car := get_tree().get_first_node_in_group("local_player_car")
+	if car == null:
+		car = get_tree().get_first_node_in_group(car_group)
 	if car and car.has_method("explode"):
 		car.explode()
 	await get_tree().create_timer(2.2).timeout

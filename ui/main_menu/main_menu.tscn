@@ -868,6 +868,23 @@ text = "start"
 script = ExtResource("2_qewnw")
 scene = "uid://bkwbvekyh1vae"
 
+[node name="online" type="Button" parent="main_menu/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxFlat_sowi8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_m4pfr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_a4ps4")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_pt04a")
+theme_override_styles/focus = SubResource("StyleBoxFlat_p4gwu")
+text = "online"
+script = ExtResource("2_qewnw")
+scene = "res://ui/multiplayer/multiplayer_menu.tscn"
+
 [node name="settings" type="Button" parent="main_menu/VBoxContainer" unique_id=53406371]
 layout_mode = 2
 size_flags_vertical = 3
@@ -2177,7 +2194,7 @@ texel_scale = 0.5
 max_texture_size = 8192
 light_data = ExtResource("15_bpbph")
 
-[node name="Sketchfab_Scene" parent="." unique_id=1033029535 instance=ExtResource("16_u2jyo")]
+[node name="bmm" parent="." unique_id=1033029535 instance=ExtResource("16_u2jyo")]
 transform = Transform3D(0.9532367, 0, 0.3022246, 0, 1, 0, -0.3022246, 0, 0.9532367, 0.8286748, 0, -1.5296738)
 
 [node name="snow" parent="." unique_id=774184929 instance=ExtResource("12_xio0d")]

@@ -60,6 +60,10 @@ func _on_pressed() -> void:
 	if not is_inside_tree():
 		return
 	if is_quit_button:
+		if has_node("/root/Network"):
+			Network.close_session()
 		get_tree().quit()
 	elif not scene.is_empty():
+		if has_node("/root/Network") and Network.is_race:
+			Network.close_session()
 		get_tree().change_scene_to_file(scene)
