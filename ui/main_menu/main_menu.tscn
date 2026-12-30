@@ -2178,7 +2178,7 @@ max_texture_size = 8192
 light_data = ExtResource("15_bpbph")
 
 [node name="Sketchfab_Scene" parent="." unique_id=1033029535 instance=ExtResource("16_u2jyo")]
-transform = Transform3D(0.9532367, 0, 0.3022246, 0, 1, 0, -0.3022246, 0, 0.9532367, 0.8286748, 0, -1.5296738)
+transform = Transform3D(0.9532367, 0, 0.3022246, 0, 1, 0, -0.3022246, 0, 0.9532367, -7.7350583, 0, -1.5296738)
 
 [node name="snow" parent="." unique_id=774184929 instance=ExtResource("12_xio0d")]
 transform = Transform3D(0.9491029, 0, 0.31496626, 0, 1, 0, -0.31496626, 0, 0.9491029, 5.2416477, 2.4870648, 3.574444)
