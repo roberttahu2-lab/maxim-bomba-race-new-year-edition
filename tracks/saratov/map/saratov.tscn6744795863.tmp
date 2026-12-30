@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://x42k1ahdxrq1"]
+
+[ext_resource type="Script" uid="uid://cwkhoh0omefsh" path="res://scripts/saratov.gd" id="1_lwl7i"]
+[ext_resource type="PackedScene" uid="uid://rpmgwfrqvqg5" path="res://assets/models/tree/snow_tree_1.tscn" id="2_ih80y"]
+[ext_resource type="Texture2D" uid="uid://dck0xhomqd6fi" path="res://tracks/clasic/3d_model/textures/cracked-asphalt-texture.jpg" id="3_0j72n"]
+[ext_resource type="PackedScene" uid="uid://c15mbu4phosbh" path="res://cars/v1/car/v1.tscn" id="5_q4spj"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_q4spj"]
+sky_top_color = Color(0.28, 0.33, 0.38, 1)
+sky_horizon_color = Color(0.55, 0.6, 0.65, 1)
+ground_bottom_color = Color(0.45, 0.5, 0.55, 1)
+ground_horizon_color = Color(0.55, 0.6, 0.65, 1)
+sun_curve = 0.05
+
+[sub_resource type="Sky" id="Sky_6bjvd"]
+sky_material = SubResource("ProceduralSkyMaterial_q4spj")
+
+[sub_resource type="Environment" id="Environment_xwhge"]
+background_mode = 2
+sky = SubResource("Sky_6bjvd")
+ambient_light_source = 3
+ambient_light_color = Color(0.09761859, 0.37935442, 0.49568957, 1)
+ambient_light_energy = 0.7
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.4
+glow_bloom = 0.15
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.2717682, 0.3204257, 0.37192845, 1)
+fog_light_energy = 0.26
+fog_sun_scatter = 0.63
+fog_density = 1.0
+fog_depth_curve = 0.06037123
+fog_depth_begin = 5.0
+fog_depth_end = 85.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.045
+volumetric_fog_albedo = Color(0.14891502, 0.18862504, 0.22761574, 1)
+volumetric_fog_emission = Color(0.15, 0.18, 0.22, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lwl7i"]
+albedo_color = Color(0.50534403, 0.5053441, 0.50534403, 1)
+albedo_texture = ExtResource("3_0j72n")
+uv1_triplanar = true
+
+[sub_resource type="Curve3D" id="Curve3D_ih80y"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0.0508976, 0.03592682, 5.59394, 0, 0, 0, 0, 0, 0, -0.00992775, 0.013344288, 18.457909, 0, 0, 0, 0, 0, 0, -0.25076866, -0.08190155, 24.025568, 0, 0, 0, 0, 0, 0, 5.4158154, -0.7067342, 35.689667),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[node name="saratov" type="Node3D" unique_id=848962961]
+script = ExtResource("1_lwl7i")
+path_node_path = NodePath("Road1Path1")
+csg_polygon_path = NodePath("Road1/CSGPolygon3D")
+props_parent_path = NodePath("props")
+prop_scenes = Array[PackedScene]([ExtResource("2_ih80y")])
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=55484607]
+environment = SubResource("Environment_xwhge")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1635931208]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_color = Color(0.72, 0.8, 0.9, 1)
+light_energy = 0.35
+shadow_enabled = true
+
+[node name="spawn_point" type="Marker3D" parent="." unique_id=1007473450 groups=["spawn_point"]]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24, 24.23352)
+
+[node name="v1" parent="." unique_id=400737386 instance=ExtResource("5_q4spj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.045159817, 1.683178, 9.5699)
+
+[node name="Road1" type="CSGCombiner3D" parent="." unique_id=1514066337]
+use_collision = true
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="Road1" unique_id=1965563020]
+polygon = PackedVector2Array(-8, 0.805, -8, 1, -8, 1, 8, 0.805)
+mode = 2
+path_node = NodePath("../../Road1Path1")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 2
+path_rotation_accurate = false
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+material = SubResource("StandardMaterial3D_lwl7i")
+
+[node name="Road1Path1" type="Path3D" parent="." unique_id=63943113]
+curve = SubResource("Curve3D_ih80y")
+
+[node name="props" type="Node3D" parent="." unique_id=1705255217]

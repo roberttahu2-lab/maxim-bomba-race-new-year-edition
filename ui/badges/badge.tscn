@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://lsp6grqtfa6u"]
+
+[ext_resource type="Texture2D" uid="uid://cn5jkt4dbusvy" path="res://1000038750-removebg-preview.png" id="1_idnwe"]
+[ext_resource type="Script" uid="uid://cldefspb3d6pt" path="res://scripts/badge.gd" id="1_jgkl4"]
+[ext_resource type="AudioStream" uid="uid://d1xmcckfrvs5d" path="res://assets/sfx/badge.mp3" id="3_i3781"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rqt0u"]
+bg_color = Color(0.86467505, 0.86467516, 0.864675, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="badge" type="Control" unique_id=1312082372]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jgkl4")
+toast_scale = 1.5
+
+[node name="ToastPanel" type="Panel" parent="." unique_id=1929548533]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -309.0
+offset_top = -211.13977
+offset_right = 309.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_rqt0u")
+
+[node name="Icon" type="TextureRect" parent="ToastPanel" unique_id=1395264498]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 9.1397705
+offset_right = 205.0
+offset_bottom = 204.13977
+texture = ExtResource("1_idnwe")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ToastPanel" unique_id=443069387]
+layout_mode = 0
+offset_left = 211.0
+offset_right = 618.0
+offset_bottom = 211.0
+
+[node name="TitleLabel" type="Label" parent="ToastPanel/VBoxContainer" unique_id=372411807]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "да ну ты прошол"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DescLabel" type="Label" parent="ToastPanel/VBoxContainer" unique_id=352524153]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "пройти в первый раз"
+
+[node name="badge" type="AudioStreamPlayer" parent="." unique_id=1869803914]
+stream = ExtResource("3_i3781")
+bus = &"sfx"

@@ -1,0 +1,193 @@
+[gd_scene format=3 uid="uid://chibmkmoovvgo"]
+
+[ext_resource type="Texture2D" uid="uid://pdemf833n1vo" path="res://ui/shop/shop_map/icons/Gemini_Generated_Image_8ny4908ny4908ny4.jpeg" id="1_opfvl"]
+[ext_resource type="Texture2D" uid="uid://btf45mwdmbu5" path="res://ui/shop/shop_map/chrome_bWvI8ato4E.png" id="1_sshf0"]
+[ext_resource type="Script" uid="uid://djyfi480vc0ps" path="res://ui/shop/shop_map/shop_map.gd" id="1_utkn7"]
+[ext_resource type="Texture2D" uid="uid://347t45p8g7f" path="res://assets/images/13-white-snowflake-png-image.png" id="2_m6x02"]
+[ext_resource type="Texture2D" uid="uid://cn5jkt4dbusvy" path="res://1000038750-removebg-preview.png" id="4_ituqx"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_m6x02"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(1920, 1080, 1)
+gravity = Vector3(0, 45, 0)
+scale_min = 0.099999994
+scale_max = 0.099999994
+turbulence_enabled = true
+turbulence_noise_strength = 1.5
+turbulence_noise_scale = 2.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ituqx"]
+texture = ExtResource("4_ituqx")
+modulate_color = Color(1, 1, 0, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_utkn7"]
+load_path = "res://.godot/imported/1000038750-removebg-preview.png-a1f5c34d19a573cdfa08794489a0e984.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_utkn7"]
+texture = SubResource("CompressedTexture2D_utkn7")
+modulate_color = Color(1, 1, 0, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0l68e"]
+load_path = "res://.godot/imported/1000038750-removebg-preview.png-a1f5c34d19a573cdfa08794489a0e984.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0l68e"]
+texture = SubResource("CompressedTexture2D_0l68e")
+modulate_color = Color(1, 1, 0, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nrfg7"]
+load_path = "res://.godot/imported/1000038750-removebg-preview.png-a1f5c34d19a573cdfa08794489a0e984.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nrfg7"]
+texture = SubResource("CompressedTexture2D_nrfg7")
+modulate_color = Color(1, 1, 0, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xi1g6"]
+load_path = "res://.godot/imported/1000038750-removebg-preview.png-a1f5c34d19a573cdfa08794489a0e984.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xi1g6"]
+texture = SubResource("CompressedTexture2D_xi1g6")
+modulate_color = Color(1, 1, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_utkn7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0l68e"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nrfg7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xi1g6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5kgj7"]
+
+[node name="shop_map" type="CanvasLayer" unique_id=899381005]
+script = ExtResource("1_utkn7")
+
+[node name="Control" type="Control" parent="." unique_id=1811637067]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=848105075]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="backround" type="TextureRect" parent="Control" unique_id=2003653864]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_sshf0")
+expand_mode = 2
+
+[node name="blea gde ia" type="TextureRect" parent="Control" unique_id=1225817104]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1920.0
+offset_top = -1080.0
+offset_right = -1372.0
+offset_bottom = -686.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("1_opfvl")
+expand_mode = 2
+
+[node name="SnowParticles" type="GPUParticles2D" parent="Control" unique_id=674063729]
+position = Vector2(958, 478)
+amount = 200
+texture = ExtResource("2_m6x02")
+lifetime = 7.0
+preprocess = 4.0
+visibility_rect = Rect2(-1000, 0, 2000, 1200)
+process_material = SubResource("ParticleProcessMaterial_m6x02")
+
+[node name="buttons" type="Control" parent="Control" unique_id=1991928399]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="clasic" type="Button" parent="Control/buttons" unique_id=1389354185]
+layout_mode = 0
+offset_left = 690.0
+offset_top = 154.0
+offset_right = 755.0
+offset_bottom = 227.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_ituqx")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_utkn7")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0l68e")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_nrfg7")
+theme_override_styles/focus = SubResource("StyleBoxTexture_xi1g6")
+
+[node name="mango les" type="Button" parent="Control/buttons" unique_id=743937911]
+layout_mode = 0
+offset_left = 453.0
+offset_top = 925.0
+offset_right = 547.0
+offset_bottom = 998.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_ituqx")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_utkn7")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0l68e")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_nrfg7")
+theme_override_styles/focus = SubResource("StyleBoxTexture_xi1g6")
+
+[node name="saratov" type="Button" parent="Control/buttons" unique_id=66312642]
+layout_mode = 0
+offset_left = 1416.0
+offset_top = 148.0
+offset_right = 1553.0
+offset_bottom = 265.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_ituqx")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_utkn7")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0l68e")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_nrfg7")
+theme_override_styles/focus = SubResource("StyleBoxTexture_xi1g6")
+
+[node name="molocinoe" type="Button" parent="Control/buttons" unique_id=805184542]
+layout_mode = 0
+offset_left = 1604.0
+offset_top = 486.0
+offset_right = 1748.0
+offset_bottom = 603.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_ituqx")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_utkn7")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0l68e")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_nrfg7")
+theme_override_styles/focus = SubResource("StyleBoxTexture_xi1g6")
+
+[node name="Button_shop" type="Button" parent="." unique_id=133327333]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 189.09131
+offset_right = 567.26636
+offset_bottom = 77.0
+grow_horizontal = 2
+grow_vertical = 0
+rotation = -3.1415927
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 56
+theme_override_styles/normal = SubResource("StyleBoxEmpty_utkn7")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_0l68e")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_nrfg7")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_xi1g6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5kgj7")
+text = "^"
+
+[connection signal="pressed" from="Button_shop" to="." method="_on_button_shop_pressed"]

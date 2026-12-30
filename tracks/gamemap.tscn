@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cugng6650pc8i"]
+
+[ext_resource type="PackedScene" uid="uid://0bgpkerf7qsk" path="res://tracks/player.tscn" id="2_cdtah"]
+[ext_resource type="PackedScene" uid="uid://cexgpb6de53p8" path="res://tracks/world.tscn" id="2_lcjwx"]
+
+[node name="game_map" type="Node3D" unique_id=508757198]
+
+[node name="world" parent="." unique_id=1401638180 instance=ExtResource("2_lcjwx")]
+
+[node name="player" parent="." unique_id=270711601 instance=ExtResource("2_cdtah")]

@@ -1,0 +1,11 @@
+Model Information:
+* title:	Drift Tracks
+* source:	https://sketchfab.com/3d-models/drift-tracks-90a78772873b462aab3ed5fc5fc0c65e
+* author:	The-Third-Dimension (https://sketchfab.com/muneeb.changezi1)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Drift Tracks" (https://sketchfab.com/3d-models/drift-tracks-90a78772873b462aab3ed5fc5fc0c65e) by The-Third-Dimension (https://sketchfab.com/muneeb.changezi1) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://c15mbu4phosbh"]
+
+[ext_resource type="Script" uid="uid://c64bf0fgese7k" path="res://scripts/vehicle.gd" id="1_ibx4v"]
+[ext_resource type="PackedScene" uid="uid://bty2rpvw2dh0h" path="res://cars/v1/3d_model/doge-body.glb" id="1_l570q"]
+[ext_resource type="PackedScene" uid="uid://benmjny2guowm" path="res://cars/v1/3d_model/Wheel.glb" id="2_ibx4v"]
+[ext_resource type="Script" uid="uid://bl8u08jw62hku" path="res://scripts/camera.gd" id="3_sefcs"]
+[ext_resource type="PackedScene" uid="uid://cjpgmhsxxwsm8" path="res://assets/snow/snow.tscn" id="4_wjqm3"]
+[ext_resource type="PackedScene" uid="uid://u2jrlg35k46t" path="res://ui/ui/ui.tscn" id="5_wt761"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_grrwo"]
+size = Vector3(2.090393, 1.027832, 4.8617554)
+
+[node name="v1" type="VehicleBody3D" unique_id=400737386 node_paths=PackedStringArray("front_left_wheel", "front_right_wheel", "rear_left_wheel", "rear_right_wheel")]
+angular_damp = 10.0
+script = ExtResource("1_ibx4v")
+max_speed = 1000.0
+acceleration = 500.0
+front_left_wheel = NodePath("FL")
+front_right_wheel = NodePath("FR")
+rear_left_wheel = NodePath("BL")
+rear_right_wheel = NodePath("BR")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=439777105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0030822754, 0.819453, -0.06478882)
+shape = SubResource("BoxShape3D_grrwo")
+
+[node name="doge-body" parent="." unique_id=329240183 instance=ExtResource("1_l570q")]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="doge-body" unique_id=25367406]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.65154886, 0.5796339, 2.3328362)
+visible = false
+light_energy = 16.0
+spot_range = 100.0
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="doge-body" unique_id=1245883189]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.68257475, 0.5796339, 2.3328362)
+visible = false
+light_energy = 16.0
+spot_range = 100.0
+
+[node name="FL" type="VehicleWheel3D" parent="." unique_id=1347347854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.833195, 0.31683895, 1.502142)
+use_as_steering = true
+wheel_radius = 0.335
+suspension_stiffness = 50.0
+
+[node name="FL" parent="FL" unique_id=371059254 instance=ExtResource("2_ibx4v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034325838, -0.0021948814, 0.004274726)
+
+[node name="FR" type="VehicleWheel3D" parent="." unique_id=287093838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.81467974, 0.31683895, 1.502142)
+use_as_steering = true
+wheel_radius = 0.335
+suspension_stiffness = 50.0
+
+[node name="FR" parent="FR" unique_id=737067342 instance=ExtResource("2_ibx4v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.037766814, -0.0021948814, 0.004274726)
+
+[node name="BL" type="VehicleWheel3D" parent="." unique_id=1315053889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.833195, 0.31683895, -1.2729635)
+use_as_traction = true
+wheel_radius = 0.335
+suspension_stiffness = 50.0
+
+[node name="BL" parent="BL" unique_id=1530257046 instance=ExtResource("2_ibx4v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034325838, -0.0021948814, 0.0071109533)
+
+[node name="BR" type="VehicleWheel3D" parent="." unique_id=1816998653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.81467974, 0.31683895, -1.2729635)
+use_as_traction = true
+wheel_radius = 0.335
+suspension_stiffness = 50.0
+
+[node name="BR" parent="BR" unique_id=1310257232 instance=ExtResource("2_ibx4v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.037766814, -0.0021948814, 0.0071109533)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1713393925]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 2, -5)
+current = true
+script = ExtResource("3_sefcs")
+distance = 7.195
+height = 3.435
+
+[node name="snow" parent="." unique_id=774184929 instance=ExtResource("4_wjqm3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6949468, 16.747545)
+
+[node name="ui" parent="." unique_id=70202489 instance=ExtResource("5_wt761")]

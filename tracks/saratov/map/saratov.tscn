@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://x42k1ahdxrq1"]
+
+[ext_resource type="Script" uid="uid://cwkhoh0omefsh" path="res://scripts/saratov.gd" id="1_lwl7i"]
+[ext_resource type="Texture2D" uid="uid://dck0xhomqd6fi" path="res://tracks/clasic/3d_model/textures/cracked-asphalt-texture.jpg" id="3_0j72n"]
+[ext_resource type="PackedScene" uid="uid://b6ausql2d0qm3" path="res://assets/models/tree/snow_tree_2.tscn" id="3_xwhge"]
+[ext_resource type="PackedScene" uid="uid://c15mbu4phosbh" path="res://cars/v1/car/v1.tscn" id="5_q4spj"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6bjvd"]
+load_path = "res://.godot/imported/fantastic-winter-landscape-eve-holiday-dramatic-scene-carpathian-ukraine-europe-happy-new-year (1).jpg-a383dc31d46c23c3e7135dca98f6026b.s3tc.ctex"
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_xwhge"]
+panorama = SubResource("CompressedTexture2D_6bjvd")
+
+[sub_resource type="Sky" id="Sky_upf4k"]
+sky_material = SubResource("PanoramaSkyMaterial_xwhge")
+
+[sub_resource type="Environment" id="Environment_5w2wr"]
+background_mode = 2
+sky = SubResource("Sky_upf4k")
+sky_rotation = Vector3(0, -1.6057029, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lwl7i"]
+albedo_color = Color(0.50534403, 0.5053441, 0.50534403, 1)
+albedo_texture = ExtResource("3_0j72n")
+uv1_triplanar = true
+
+[sub_resource type="Curve3D" id="Curve3D_ih80y"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0.0508976, 0.03592682, 5.59394, 0, 0, 0, 0, 0, 0, -0.00992775, 0.013344288, 18.457909),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[node name="saratov" type="Node3D" unique_id=848962961]
+script = ExtResource("1_lwl7i")
+path_node_path = NodePath("Road1Path1")
+csg_polygon_path = NodePath("Road1/road")
+props_parent_path = NodePath("props")
+force_csg_update_shape = false
+prop_scenes = Array[PackedScene]([ExtResource("3_xwhge")])
+prop_scale_min = 2.0
+prop_scale_max = 2.0
+prop_keep_ahead_distance = 800.0
+prop_cleanup_behind_distance = 400.0
+rebuild_interval_msec = 450
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=55484607]
+environment = SubResource("Environment_5w2wr")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1635931208]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_color = Color(0.72, 0.8, 0.9, 1)
+light_energy = 0.35
+shadow_enabled = true
+
+[node name="spawn_point" type="Marker3D" parent="." unique_id=1007473450 groups=["spawn_point"]]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24, 24.23352)
+
+[node name="Road1" type="CSGCombiner3D" parent="." unique_id=1514066337]
+use_collision = true
+
+[node name="road" type="CSGPolygon3D" parent="Road1" unique_id=1965563020]
+polygon = PackedVector2Array(-8, 0.805, -8, 1, -8, 1, 8, 0.805)
+mode = 2
+path_node = NodePath("../../Road1Path1")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 2
+path_rotation_accurate = false
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+material = SubResource("StandardMaterial3D_lwl7i")
+
+[node name="Floor" type="CSGPolygon3D" parent="Road1" unique_id=2019466641]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.20935845, 0)
+polygon = PackedVector2Array(-50, 0.805, -50, 1, -50, 1, 50, 0.805)
+mode = 2
+path_node = NodePath("../../Road1Path1")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 2
+path_rotation_accurate = false
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+
+[node name="Road1Path1" type="Path3D" parent="." unique_id=63943113]
+curve = SubResource("Curve3D_ih80y")
+
+[node name="props" type="Node3D" parent="." unique_id=1705255217]
+
+[node name="v1" parent="." unique_id=400737386 instance=ExtResource("5_q4spj")]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -0.38018814, 1.0455074, 12.906009)

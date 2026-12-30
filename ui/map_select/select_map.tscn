@@ -1,0 +1,187 @@
+[gd_scene format=3 uid="uid://x1vpvu82gxks"]
+
+[ext_resource type="Script" uid="uid://ec8bkqlsaa1t" path="res://scripts/map_select.gd" id="1_m4pfr"]
+[ext_resource type="Script" uid="uid://cmwe74i473njt" path="res://scripts/animated_button.gd" id="2_a4ps4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rqt0u"]
+bg_color = Color(0.86467505, 0.86467516, 0.864675, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6b7ur"]
+bg_color = Color(0.86467505, 0.86467516, 0.864675, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wscu0"]
+bg_color = Color(0.86467505, 0.86467516, 0.864675, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jwtx0"]
+bg_color = Color(0.86467505, 0.86467516, 0.864675, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f3dbu"]
+bg_color = Color(0.86467505, 0.86467516, 0.864675, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m4pfr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a4ps4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pt04a"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p4gwu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jk84a"]
+
+[node name="vibor carti" type="CanvasLayer" unique_id=650894700]
+
+[node name="ui_control" type="Control" parent="." unique_id=2042094237]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_m4pfr")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ui_control" unique_id=1994393118]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 80.0
+offset_bottom = 881.0
+grow_horizontal = 2
+theme_override_constants/separation = 28
+
+[node name="clasic" type="Button" parent="ui_control/HBoxContainer" unique_id=652408989]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 47
+theme_override_styles/normal = SubResource("StyleBoxFlat_rqt0u")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_6b7ur")
+theme_override_styles/hover = SubResource("StyleBoxFlat_wscu0")
+theme_override_styles/focus = SubResource("StyleBoxFlat_jwtx0")
+text = "clasic"
+
+[node name="saratov" type="Button" parent="ui_control/HBoxContainer" unique_id=1662397724]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 47
+theme_override_styles/normal = SubResource("StyleBoxFlat_f3dbu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_6b7ur")
+theme_override_styles/hover = SubResource("StyleBoxFlat_wscu0")
+theme_override_styles/focus = SubResource("StyleBoxFlat_jwtx0")
+text = "saratov"
+
+[node name="race" type="Button" parent="ui_control" unique_id=620101839]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -253.5
+offset_top = -147.0
+offset_right = 253.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 81
+text = "start"
+script = ExtResource("2_a4ps4")
+scene = "uid://cugng6650pc8i"
+
+[node name="Label left" type="Label" parent="." unique_id=1629713611]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -108.0
+offset_right = 195.0
+offset_bottom = 108.0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 158
+text = "<"
+horizontal_alignment = 1
+
+[node name="Label right" type="Label" parent="." unique_id=39909029]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -195.0
+offset_top = -108.0
+offset_bottom = 108.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 158
+text = ">"
+horizontal_alignment = 1
+
+[node name="Button_shop" type="Button" parent="." unique_id=469144061]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -312.33392
+offset_top = 5.181267e-05
+offset_right = 313.94434
+offset_bottom = 79.00005
+grow_horizontal = 2
+rotation = -6.2831855
+theme_override_font_sizes/font_size = 56
+theme_override_styles/normal = SubResource("StyleBoxEmpty_m4pfr")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_a4ps4")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_pt04a")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_p4gwu")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_jk84a")
+text = "^"
+
+[connection signal="pressed" from="ui_control/race" to="ui_control" method="_on_race_pressed"]
+[connection signal="pressed" from="Button_shop" to="ui_control" method="_on_button_shop_pressed"]

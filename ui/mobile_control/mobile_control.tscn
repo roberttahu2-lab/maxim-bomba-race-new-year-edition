@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://d4ayqbpuivs63"]
+
+[ext_resource type="Texture2D" uid="uid://dbp4xxchhet7e" path="res://ui/mobile_control/icons/SumatraPDF_xHDwt4zLlC-removebg-preview (1).png" id="1_jc4dg"]
+[ext_resource type="Texture2D" uid="uid://wngk4sxbnbvu" path="res://ui/mobile_control/icons/SumatraPDF_NbilUgPTch-removebg-preview-removebg-preview.png" id="2_lv87s"]
+[ext_resource type="Texture2D" uid="uid://bac0egd2htwvi" path="res://ui/mobile_control/icons/free-icon-left-arrow-271218.png" id="3_yjq75"]
+
+[node name="mobile_control" type="Control" unique_id=806408396]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="up" type="TouchScreenButton" parent="." unique_id=75953172]
+position = Vector2(210, 629)
+scale = Vector2(0.425, 0.425)
+texture_normal = ExtResource("1_jc4dg")
+action = "accelerate"
+
+[node name="down" type="TouchScreenButton" parent="." unique_id=1593842425]
+position = Vector2(485, 721)
+scale = Vector2(0.39, 0.39)
+texture_normal = ExtResource("2_lv87s")
+action = "brake"
+
+[node name="left" type="TouchScreenButton" parent="." unique_id=121429937]
+position = Vector2(1155, 721)
+scale = Vector2(0.38, 0.38)
+texture_normal = ExtResource("3_yjq75")
+action = "left"
+
+[node name="right" type="TouchScreenButton" parent="." unique_id=1063201947]
+position = Vector2(1662, 916)
+rotation = -3.1415927
+scale = Vector2(0.38, 0.38)
+texture_normal = ExtResource("3_yjq75")
+action = "right"

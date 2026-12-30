@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bxmigcq2x6t6"]
+
+[ext_resource type="AudioStream" uid="uid://bypb6r4n04p7i" path="res://assets/music/main_menu/fallpromar-lofi-music-chill-421750.mp3" id="1_6ckwn"]
+
+[node name="main_music" type="AudioStreamPlayer" unique_id=1160989687]
+stream = ExtResource("1_6ckwn")
+autoplay = true
+parameters/looping = true

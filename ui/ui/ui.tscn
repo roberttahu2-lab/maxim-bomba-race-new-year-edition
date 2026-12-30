@@ -1,0 +1,282 @@
+[gd_scene format=3 uid="uid://u2jrlg35k46t"]
+
+[ext_resource type="Script" uid="uid://dmses5jpxx07j" path="res://scripts/ui.gd" id="1_sxt68"]
+[ext_resource type="Script" uid="uid://cmwe74i473njt" path="res://scripts/animated_button.gd" id="4_l3an6"]
+[ext_resource type="PackedScene" uid="uid://d4ayqbpuivs63" path="res://ui/mobile_control/mobile_control.tscn" id="5_ecf3u"]
+[ext_resource type="PackedScene" uid="uid://05306h3ylvrc" path="res://ui/pause_menu/pause_menu.tscn" id="6_my4fm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l3an6"]
+bg_color = Color(0.09239706, 0.09239707, 0.092397, 1)
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_right = 13
+corner_radius_bottom_left = 13
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ecf3u"]
+bg_color = Color(0.09239706, 0.09239707, 0.092397, 1)
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_right = 13
+corner_radius_bottom_left = 13
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sxt68"]
+bg_color = Color(0.09239706, 0.09239707, 0.092397, 1)
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_right = 13
+corner_radius_bottom_left = 13
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l3an6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ecf3u"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_my4fm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8t5w5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3fn5g"]
+
+[node name="ui" type="Control" unique_id=70202489 node_paths=PackedStringArray("km_label") groups=["gui"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sxt68")
+km_label = NodePath("km/Label_km")
+
+[node name="Panel" type="Panel" parent="." unique_id=1523451203]
+layout_mode = 0
+offset_left = 1669.0
+offset_top = 34.0
+offset_right = 1888.0
+offset_bottom = 360.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_l3an6")
+
+[node name="pos" type="Control" parent="Panel" unique_id=709042474]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Panel/pos" unique_id=1457394379]
+layout_mode = 0
+offset_left = 168.0
+offset_top = 11.0
+offset_right = 214.0
+offset_bottom = 41.0
+theme_override_font_sizes/font_size = 18
+text = "POS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Panel/pos" unique_id=520815723]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 32.0
+offset_right = 206.0
+offset_bottom = 123.0
+theme_override_font_sizes/font_size = 66
+text = "1/1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="time" type="Control" parent="Panel" unique_id=677436671]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="time_label" type="Label" parent="Panel/time" unique_id=2107850296]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 132.0
+offset_right = 219.0
+offset_bottom = 223.0
+theme_override_font_sizes/font_size = 34
+text = "2:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="time_label2" type="Label" parent="Panel/time" unique_id=1832515883]
+layout_mode = 0
+offset_left = 155.0
+offset_top = 123.0
+offset_right = 219.0
+offset_bottom = 168.0
+text = "TIME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="checkpoints" type="Control" parent="Panel" unique_id=572992324]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -13.0
+offset_top = 100.0
+offset_right = -13.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="check_label" type="Label" parent="Panel/checkpoints" unique_id=2061436659]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 133.0
+offset_right = 219.0
+offset_bottom = 224.0
+theme_override_font_sizes/font_size = 45
+text = "0/10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="check_label2" type="Label" parent="Panel/checkpoints" unique_id=1656009060]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 108.0
+offset_right = 220.0
+offset_bottom = 153.0
+theme_override_font_sizes/font_size = 19
+text = "checkpoint"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="km" type="Panel" parent="." unique_id=1732025399]
+layout_mode = 0
+offset_left = 860.0
+offset_top = 33.0
+offset_right = 1061.0
+offset_bottom = 170.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ecf3u")
+
+[node name="Label_km" type="Label" parent="km" unique_id=1919790259]
+layout_mode = 0
+offset_top = 12.0
+offset_right = 200.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 60
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="km" unique_id=1527821559]
+layout_mode = 0
+offset_left = 69.0
+offset_top = 96.0
+offset_right = 133.0
+offset_bottom = 124.0
+theme_override_font_sizes/font_size = 19
+text = "KM/H"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="mobile_control" parent="." unique_id=806408396 instance=ExtResource("5_ecf3u")]
+layout_mode = 1
+
+[node name="lose_panel" type="Panel" parent="." unique_id=1014044543]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -453.5
+offset_top = -290.0
+offset_right = 453.5
+offset_bottom = 290.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sxt68")
+
+[node name="Label" type="Label" parent="lose_panel" unique_id=933961759]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 118.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 50
+text = "Просто лох"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="lose_panel" unique_id=983815749]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -243.0
+offset_top = 28.0
+offset_right = 242.5
+offset_bottom = 193.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 27
+theme_override_styles/normal = SubResource("StyleBoxEmpty_l3an6")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ecf3u")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_my4fm")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_8t5w5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3fn5g")
+text = "вышел от сюда, другово не дано"
+script = ExtResource("4_l3an6")
+scene = "uid://cpjwsx3nqlxcr"
+
+[node name="win_panel" type="Panel" parent="." unique_id=371364659]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -453.5
+offset_top = -290.0
+offset_right = 453.5
+offset_bottom = 290.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sxt68")
+
+[node name="Label" type="Label" parent="win_panel" unique_id=1325323445]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 118.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 50
+text = "красава"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="win_panel" unique_id=1574986412]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -243.0
+offset_top = 28.0
+offset_right = 242.5
+offset_bottom = 193.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 27
+theme_override_styles/normal = SubResource("StyleBoxEmpty_l3an6")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ecf3u")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_my4fm")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_8t5w5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3fn5g")
+text = "давай пока"
+script = ExtResource("4_l3an6")
+scene = "uid://cpjwsx3nqlxcr"
+
+[node name="Pause Menu" parent="." unique_id=1188066274 instance=ExtResource("6_my4fm")]
+layout_mode = 1

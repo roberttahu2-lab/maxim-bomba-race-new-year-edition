@@ -1,0 +1,485 @@
+[gd_scene format=3 uid="uid://05306h3ylvrc"]
+
+[ext_resource type="Script" uid="uid://cdmtwyatt8o7s" path="res://ui/pause_menu/pause_menu.gd" id="1_l0ie5"]
+[ext_resource type="Script" uid="uid://cmwe74i473njt" path="res://scripts/animated_button.gd" id="2_l0ie5"]
+[ext_resource type="Texture2D" uid="uid://cn5jkt4dbusvy" path="res://1000038750-removebg-preview.png" id="3_le02u"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i4trw"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_inycj"]
+bg_color = Color(0.3328807, 0.33288068, 0.33288068, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rbhmu"]
+bg_color = Color(0.69135684, 0.6913568, 0.69135684, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_owpta"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uang4"]
+
+[node name="Pause Menu" type="Control" unique_id=1188066274]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l0ie5")
+
+[node name="Panel" type="Panel" parent="." unique_id=804409291]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -545.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=29478578]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -468.0
+offset_top = -385.0
+offset_right = -71.0
+offset_bottom = 386.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/separation = 24
+
+[node name="старт" type="Button" parent="Panel/VBoxContainer" unique_id=2053827775 node_paths=PackedStringArray("button_hover")]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_i4trw")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_inycj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rbhmu")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_owpta")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_uang4")
+text = "старт"
+script = ExtResource("2_l0ie5")
+button_hover = NodePath("../../../music/button focus")
+
+[node name="настройки" type="Button" parent="Panel/VBoxContainer" unique_id=1278620480 node_paths=PackedStringArray("button_hover")]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_i4trw")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_inycj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rbhmu")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_owpta")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_uang4")
+text = "настройки"
+script = ExtResource("2_l0ie5")
+button_hover = NodePath("../../../music/button focus")
+
+[node name="порно" type="Button" parent="Panel/VBoxContainer" unique_id=244902434 node_paths=PackedStringArray("button_hover")]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_i4trw")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_inycj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rbhmu")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_owpta")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_uang4")
+text = "порно"
+script = ExtResource("2_l0ie5")
+button_hover = NodePath("../../../music/button focus")
+
+[node name="выйди в меню" type="Button" parent="Panel/VBoxContainer" unique_id=1080473870 node_paths=PackedStringArray("button_hover")]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_i4trw")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_inycj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rbhmu")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_owpta")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_uang4")
+text = "выйди в меню"
+script = ExtResource("2_l0ie5")
+scene = "uid://bkwbvekyh1vae"
+button_hover = NodePath("../../../music/button focus")
+
+[node name="выйди из игры" type="Button" parent="Panel/VBoxContainer" unique_id=457378258 node_paths=PackedStringArray("button_hover")]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_i4trw")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_inycj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rbhmu")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_owpta")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_uang4")
+text = "выйди из игры"
+script = ExtResource("2_l0ie5")
+scene = "uid://bjsb0ywaavhut"
+is_quit_button = true
+button_hover = NodePath("../../../music/button focus")
+
+[node name="music" type="Node" parent="." unique_id=2101085023]
+
+[node name="button focus" type="AudioStreamPlayer" parent="music" unique_id=1998859932]
+volume_db = 15.79
+
+[node name="mango" type="Control" parent="." unique_id=2079668527]
+anchors_preset = 0
+offset_left = 132.0
+offset_top = 228.0
+offset_right = 132.0
+offset_bottom = 228.0
+
+[node name="mango" type="TextureButton" parent="mango" unique_id=1501810773]
+layout_mode = 0
+offset_left = -131.0
+offset_top = -227.0
+offset_right = 163.0
+offset_bottom = 180.0
+texture_normal = ExtResource("3_le02u")
+
+[node name="settings" type="Control" parent="." unique_id=2026318798]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="settings" unique_id=593801196]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="settings/CenterContainer" unique_id=1450112723]
+custom_minimum_size = Vector2(1500, 700)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="settings/CenterContainer/PanelContainer" unique_id=1016759760]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="settings/CenterContainer/PanelContainer/MarginContainer" unique_id=2045596046]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Header" type="Label" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=454888444]
+layout_mode = 2
+theme_override_font_sizes/font_size = 49
+text = "настрого"
+horizontal_alignment = 1
+
+[node name="TabContainer" type="TabContainer" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1611871795]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="Вождение" type="VBoxContainer" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=2046556622]
+layout_mode = 2
+theme_override_constants/separation = 12
+metadata/_tab_index = 0
+
+[node name="GearboxRow" type="HBoxContainer" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Вождение" unique_id=1064549785]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Вождение/GearboxRow" unique_id=1106217743]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Коробка"
+
+[node name="OptionButton" type="OptionButton" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Вождение/GearboxRow" unique_id=373609351]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "Автомат "
+popup/item_0/id = 0
+popup/item_1/text = "другово не дано"
+popup/item_1/id = 1
+
+[node name="UnitsRow" type="HBoxContainer" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Вождение" unique_id=970978507]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Вождение/UnitsRow" unique_id=1078596994]
+layout_mode = 2
+size_flags_horizontal = 3
+text = " скорости"
+
+[node name="OptionButton" type="OptionButton" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Вождение/UnitsRow" unique_id=36180750]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "хуй)"
+popup/item_0/id = 0
+popup/item_1/text = "МИЛИЧ "
+popup/item_1/id = 1
+
+[node name="ABSRow" type="HBoxContainer" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Вождение" unique_id=2098522800]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Вождение/ABSRow" unique_id=1926870081]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Антиблокировка тормохуй"
+
+[node name="CheckButton" type="CheckButton" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Вождение/ABSRow" unique_id=830621017]
+layout_mode = 2
+button_pressed = true
+
+[node name="TCSRow" type="HBoxContainer" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Вождение" unique_id=667138686]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Вождение/TCSRow" unique_id=1769190903]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "тяги бархадные
+
+
+
+
+"
+
+[node name="CheckButton" type="CheckButton" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Вождение/TCSRow" unique_id=642817371]
+layout_mode = 2
+button_pressed = true
+
+[node name="Управление" type="VBoxContainer" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=1900091674]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+metadata/_tab_index = 1
+
+[node name="SteerSensRow" type="HBoxContainer" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Управление" unique_id=751284840]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Управление/SteerSensRow" unique_id=460883718]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Чувствительность члена"
+
+[node name="HSlider" type="HSlider" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Управление/SteerSensRow" unique_id=1411183429]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 0.2
+max_value = 2.5
+step = 0.1
+value = 1.0
+
+[node name="DeadzoneRow" type="HBoxContainer" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Управление" unique_id=1507630913]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Управление/DeadzoneRow" unique_id=496754774]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Мёртвая зона (кладбише)"
+
+[node name="HSlider" type="HSlider" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Управление/DeadzoneRow" unique_id=580910587]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 0.5
+step = 0.05
+value = 0.1
+
+[node name="CameraShakeRow" type="HBoxContainer" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Управление" unique_id=2073004001]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Управление/CameraShakeRow" unique_id=2029599143]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Тряска  womble"
+
+[node name="CheckButton" type="CheckButton" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Управление/CameraShakeRow" unique_id=364103786]
+layout_mode = 2
+button_pressed = true
+
+[node name="Графика" type="VBoxContainer" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=1864777317]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+metadata/_tab_index = 2
+
+[node name="WindowModeRow" type="HBoxContainer" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Графика" unique_id=624992011]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Графика/WindowModeRow" unique_id=1739345609]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Режим окн"
+
+[node name="OptionButton" type="OptionButton" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Графика/WindowModeRow" unique_id=687636676]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "На весь экран"
+popup/item_0/id = 0
+popup/item_1/text = "Оконный"
+popup/item_1/id = 1
+popup/item_2/text = "Без рамок"
+popup/item_2/id = 2
+
+[node name="FOVRow" type="HBoxContainer" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Графика" unique_id=1454699384]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Графика/FOVRow" unique_id=1273985908]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Угол "
+
+[node name="HSlider" type="HSlider" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Графика/FOVRow" unique_id=2132654998]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 60.0
+max_value = 110.0
+step = 5.0
+value = 75.0
+
+[node name="VSyncRow" type="HBoxContainer" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Графика" unique_id=1749395301]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Графика/VSyncRow" unique_id=780574226]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Вертикальная синхронизация (V-Sync)"
+
+[node name="CheckButton" type="CheckButton" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Графика/VSyncRow" unique_id=790910040]
+layout_mode = 2
+button_pressed = true
+
+[node name="Звук" type="VBoxContainer" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=1151499473]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+metadata/_tab_index = 3
+
+[node name="MasterVolRow" type="HBoxContainer" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Звук" unique_id=1475359904]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Звук/MasterVolRow" unique_id=297979240]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Общая поноо"
+
+[node name="HSlider" type="HSlider" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Звук/MasterVolRow" unique_id=1077277190]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="EngineVolRow" type="HBoxContainer" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Звук" unique_id=2065655625]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Звук/EngineVolRow" unique_id=1360182837]
+layout_mode = 2
+size_flags_horizontal = 3
+text = " выхлоп"
+
+[node name="HSlider" type="HSlider" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Звук/EngineVolRow" unique_id=876951618]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.9
+
+[node name="TiresVolRow" type="HBoxContainer" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Звук" unique_id=1718743519]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Звук/TiresVolRow" unique_id=376813549]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "станы негра"
+
+[node name="HSlider" type="HSlider" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Звук/TiresVolRow" unique_id=2033897669]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.85
+
+[node name="MusicVolRow" type="HBoxContainer" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Звук" unique_id=1374048592]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Звук/MusicVolRow" unique_id=19413974]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "ждем"
+
+[node name="HSlider" type="HSlider" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Звук/MusicVolRow" unique_id=927920286]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.6
+
+[node name="Footer" type="HBoxContainer" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=304788081]
+layout_mode = 2
+alignment = 2
+
+[node name="BackButton" type="Button" parent="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Footer" unique_id=904752520]
+custom_minimum_size = Vector2(140, 40)
+layout_mode = 2
+text = "Назад"
+script = ExtResource("2_l0ie5")
+
+[connection signal="pressed" from="Panel/VBoxContainer/старт" to="." method="_on_старт_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/настройки" to="." method="_on_настройки_pressed"]
+[connection signal="pressed" from="mango/mango" to="." method="_on_mango_pressed"]
+[connection signal="pressed" from="settings/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Footer/BackButton" to="." method="_on_back_button_pressed"]

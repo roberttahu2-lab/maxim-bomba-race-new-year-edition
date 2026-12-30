@@ -1,0 +1,176 @@
+[gd_scene format=3 uid="uid://buacqsxkoctef"]
+
+[ext_resource type="Texture2D" uid="uid://bjm6xxmvgl4c5" path="res://icon.svg" id="1_suahn"]
+[ext_resource type="PackedScene" uid="uid://dth85cba3gc1x" path="res://cars/bmw/car/bmw.tscn" id="2_n2jic"]
+[ext_resource type="Script" uid="uid://bxp3i4cnonh8y" path="res://addons/road-generator/nodes/road_manager.gd" id="3_yj074"]
+[ext_resource type="Script" uid="uid://cph7euje06kel" path="res://addons/road-generator/nodes/road_container.gd" id="4_pn8c5"]
+[ext_resource type="Script" uid="uid://difs1qg4mpcpw" path="res://addons/road-generator/nodes/road_point.gd" id="5_2l7bb"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_horizon_color = Color(0.646, 0.656, 0.67, 1)
+ground_horizon_color = Color(0.646, 0.656, 0.67, 1)
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+tonemap_mode = 2
+fog_enabled = true
+fog_density = 0.0008
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
+albedo_color = Color(0.25, 0.34, 0.23, 1)
+albedo_texture = ExtResource("1_suahn")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_water"]
+albedo_color = Color(0.14, 0.36, 0.52, 1)
+roughness = 0.15
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_city"]
+albedo_color = Color(0.72, 0.74, 0.76, 1)
+
+[node name="moscow_toll_road" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 150, 0)
+shadow_enabled = true
+
+[node name="Environment_Geo" type="Node3D" parent="."]
+
+[node name="Ground" type="CSGBox3D" parent="Environment_Geo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(2500, 1, 2500)
+material = SubResource("StandardMaterial3D_ground")
+
+[node name="MoskvaRiver" type="CSGBox3D" parent="Environment_Geo"]
+transform = Transform3D(0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866025, -180, -0.25, -720)
+size = Vector3(160, 0.6, 950)
+material = SubResource("StandardMaterial3D_water")
+
+[node name="SberCity_Block" type="CSGBox3D" parent="Environment_Geo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -240, 15, -560)
+use_collision = true
+size = Vector3(220, 30, 180)
+material = SubResource("StandardMaterial3D_city")
+
+[node name="bmw" parent="." instance=ExtResource("2_n2jic")]
+transform = Transform3D(-0.099504, 0, 0.995037, 0, 1, 0, -0.995037, 0, -0.099504, -640, 0.7, -949)
+roll_influence = 0.3
+
+[node name="RoadManager" type="Node3D" parent="."]
+script = ExtResource("3_yj074")
+
+[node name="Main_Toll_Road" type="Node3D" parent="RoadManager"]
+script = ExtResource("4_pn8c5")
+use_lowpoly_preview = false
+create_geo = true
+edge_containers = Array[NodePath]([NodePath(""), NodePath("")])
+edge_rp_targets = Array[NodePath]([NodePath(""), NodePath("")])
+edge_rp_target_dirs = Array[int]([-1, -1])
+edge_rp_locals = Array[NodePath]([NodePath("RP_001"), NodePath("RP_010")])
+edge_rp_local_dirs = Array[int]([0, 1])
+
+[node name="RP_001" type="Node3D" parent="RoadManager/Main_Toll_Road"]
+transform = Transform3D(-0.099504, 0, 0.995037, 0, 1, 0, -0.995037, 0, -0.099504, -650, 0.1, -950)
+script = ExtResource("5_2l7bb")
+traffic_dir = Array[int]([2, 2, 1, 1])
+lanes = Array[int]([2, 4, 4, 2])
+prior_mag = 40.0
+next_mag = 80.4
+next_pt_init = NodePath("../RP_002")
+
+[node name="RP_002" type="Node3D" parent="RoadManager/Main_Toll_Road"]
+transform = Transform3D(-0.242536, 0, 0.970143, 0, 1, 0, -0.970143, 0, -0.242536, -450, 8, -930)
+script = ExtResource("5_2l7bb")
+traffic_dir = Array[int]([2, 2, 1, 1])
+lanes = Array[int]([2, 4, 4, 2])
+prior_mag = 80.4
+next_mag = 86.2
+prior_pt_init = NodePath("../RP_001")
+next_pt_init = NodePath("../RP_003")
+
+[node name="RP_003" type="Node3D" parent="RoadManager/Main_Toll_Road"]
+transform = Transform3D(-0.422885, 0, 0.906183, 0, 1, 0, -0.906183, 0, -0.422885, -250, 0.1, -850)
+script = ExtResource("5_2l7bb")
+traffic_dir = Array[int]([2, 2, 1, 1])
+lanes = Array[int]([2, 4, 4, 2])
+prior_mag = 86.2
+next_mag = 112.7
+prior_pt_init = NodePath("../RP_002")
+next_pt_init = NodePath("../RP_004")
+
+[node name="RP_004" type="Node3D" parent="RoadManager/Main_Toll_Road"]
+transform = Transform3D(-0.572182, 0, 0.820127, 0, 1, 0, -0.820127, 0, -0.572182, 0, 0.1, -720)
+script = ExtResource("5_2l7bb")
+traffic_dir = Array[int]([2, 2, 1, 1])
+lanes = Array[int]([2, 4, 4, 2])
+prior_mag = 112.7
+next_mag = 99.0
+prior_pt_init = NodePath("../RP_003")
+next_pt_init = NodePath("../RP_005")
+
+[node name="RP_005" type="Node3D" parent="RoadManager/Main_Toll_Road"]
+transform = Transform3D(-0.920155, 0, 0.391555, 0, 1, 0, -0.391555, 0, -0.920155, 180, 8, -550)
+script = ExtResource("5_2l7bb")
+traffic_dir = Array[int]([2, 2, 1, 1])
+lanes = Array[int]([2, 4, 4, 2])
+prior_mag = 99.0
+next_mag = 120.3
+prior_pt_init = NodePath("../RP_004")
+next_pt_init = NodePath("../RP_006")
+
+[node name="RP_006" type="Node3D" parent="RoadManager/Main_Toll_Road"]
+transform = Transform3D(-0.999445, 0, 0.033315, 0, 1, 0, -0.033315, 0, -0.999445, 200, 0.1, -250)
+script = ExtResource("5_2l7bb")
+traffic_dir = Array[int]([2, 2, 1, 1])
+lanes = Array[int]([2, 4, 4, 2])
+prior_mag = 120.3
+next_mag = 120.0
+prior_pt_init = NodePath("../RP_005")
+next_pt_init = NodePath("../RP_007")
+
+[node name="RP_007" type="Node3D" parent="RoadManager/Main_Toll_Road"]
+transform = Transform3D(-0.999898, 0, 0.014284, 0, 1, 0, -0.014284, 0, -0.999898, 200, 8, 50)
+script = ExtResource("5_2l7bb")
+traffic_dir = Array[int]([2, 2, 1, 1])
+lanes = Array[int]([2, 4, 4, 2])
+prior_mag = 120.0
+next_mag = 160.0
+prior_pt_init = NodePath("../RP_006")
+next_pt_init = NodePath("../RP_008")
+
+[node name="RP_008" type="Node3D" parent="RoadManager/Main_Toll_Road"]
+transform = Transform3D(-0.999911, 0, 0.013332, 0, 1, 0, -0.013332, 0, -0.999911, 210, 0.1, 450)
+script = ExtResource("5_2l7bb")
+traffic_dir = Array[int]([2, 2, 1, 1])
+lanes = Array[int]([2, 4, 4, 2])
+prior_mag = 160.0
+next_mag = 140.0
+prior_pt_init = NodePath("../RP_007")
+next_pt_init = NodePath("../RP_009")
+
+[node name="RP_009" type="Node3D" parent="RoadManager/Main_Toll_Road"]
+transform = Transform3D(-0.957328, 0, -0.289005, 0, 1, 0, 0.289005, 0, -0.957328, 210, 0.1, 800)
+script = ExtResource("5_2l7bb")
+traffic_dir = Array[int]([2, 2, 1, 1])
+lanes = Array[int]([2, 4, 4, 2])
+prior_mag = 140.0
+next_mag = 96.3
+prior_pt_init = NodePath("../RP_008")
+next_pt_init = NodePath("../RP_010")
+
+[node name="RP_010" type="Node3D" parent="RoadManager/Main_Toll_Road"]
+transform = Transform3D(-0.747409, 0, -0.664364, 0, 1, 0, 0.664364, 0, -0.747409, 50, 6, 980)
+script = ExtResource("5_2l7bb")
+traffic_dir = Array[int]([2, 2, 1, 1])
+lanes = Array[int]([2, 4, 4, 2])
+prior_mag = 96.3
+next_mag = 40.0
+prior_pt_init = NodePath("../RP_009")

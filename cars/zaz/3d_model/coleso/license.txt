@@ -1,0 +1,11 @@
+Model Information:
+* title:	Wheel(Low poly)
+* source:	https://sketchfab.com/3d-models/wheellow-poly-57a3f622596b4d84bddcaecff53ba1a6
+* author:	SIMBIAN T-500 (https://sketchfab.com/daviddavidov836)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Wheel(Low poly)" (https://sketchfab.com/3d-models/wheellow-poly-57a3f622596b4d84bddcaecff53ba1a6) by SIMBIAN T-500 (https://sketchfab.com/daviddavidov836) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

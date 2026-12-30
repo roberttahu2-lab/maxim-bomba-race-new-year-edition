@@ -1,0 +1,11 @@
+Model Information:
+* title:	low-poly ZAZ-968
+* source:	https://sketchfab.com/3d-models/low-poly-zaz-968-97edbb5bb10b4209a74d42e236a0ea2c
+* author:	D.U. (https://sketchfab.com/D.U.)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "low-poly ZAZ-968" (https://sketchfab.com/3d-models/low-poly-zaz-968-97edbb5bb10b4209a74d42e236a0ea2c) by D.U. (https://sketchfab.com/D.U.) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

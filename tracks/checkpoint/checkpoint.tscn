@@ -1,0 +1,57 @@
+[gd_scene format=4 uid="uid://x4krxu3wp38g"]
+
+[ext_resource type="Script" uid="uid://5nd5hdnu8lt" path="res://scripts/checkpoint.gd" id="1_06ln4"]
+[ext_resource type="Texture2D" uid="uid://cucb3is0rk2sc" path="res://tracks/clasic/3d_model/textures/Check_Points_baseColor.png" id="1_i34rb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cnmbf"]
+size = Vector3(1, 7, 11)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i0viv"]
+resource_name = "Check_Points"
+cull_mode = 2
+albedo_texture = ExtResource("1_i34rb")
+roughness = 0.82111454
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_5c3ki"]
+_surfaces = [{
+"aabb": AABB(0, -269.1116, -38.186028, 1e-05, 483.1397, 76.372055),
+"format": 34896613377,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUA"),
+"name": "Check_Points",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAD//wAAAAAAAC8d//8AAAAALx0AAAAAAAD/////AAAAALIdaXsAAAAAAACVhAAAAAAAAGl7AAAAALIdlYQAAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_06ln4"]
+resource_name = "Sketchfab_Scene_I_Check Points_0"
+_surfaces = [{
+"aabb": AABB(0, -269.1116, -38.186028, 1e-05, 483.1397, 76.372055),
+"attribute_data": PackedByteArray("vOb//8T//X+B5gOA///5/2K46fwAufuDYrj7gwC56fw="),
+"format": 34896613399,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUA"),
+"material": SubResource("StandardMaterial3D_i0viv"),
+"name": "Check_Points",
+"primitive": 3,
+"uv_scale": Vector4(1.9960274, 2.0000973, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAD//wAA/z8AAC8d////PwAALx0AAP8/AAD//////z8AALIdaXv/PwAAAACVhP8/AAAAAGl7/z8AALIdlYT/Px6A7/8egO//HoDv/x6A7///f////3/+//9//v//f///")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_5c3ki")
+
+[node name="checkpoint" type="Area3D" unique_id=1283857703 groups=["checkpoint"]]
+script = ExtResource("1_06ln4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2081280868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+shape = SubResource("BoxShape3D_cnmbf")
+
+[node name="I_Check Points_0" type="MeshInstance3D" parent="." unique_id=7963861]
+transform = Transform3D(-0.01, 0, 8.7422775e-10, 0, 0.01, 0, -8.7422775e-10, 0, -0.01, 0, 2.6921551, 0)
+mesh = SubResource("ArrayMesh_06ln4")

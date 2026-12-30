@@ -1,0 +1,310 @@
+[gd_scene format=3 uid="uid://b4vuo3a1itxep"]
+
+[ext_resource type="Script" uid="uid://docylsj07vcd8" path="res://scripts/shop.gd" id="1_rqt0u"]
+[ext_resource type="Texture2D" uid="uid://347t45p8g7f" path="res://assets/images/13-white-snowflake-png-image.png" id="2_f3dbu"]
+[ext_resource type="Texture2D" uid="uid://cccrgdglsokmt" path="res://ui/shop/shop_car/1526818087145252920.jpg" id="3_6b7ur"]
+[ext_resource type="Texture2D" uid="uid://dbwe6ub7nok5k" path="res://ui/shop/shop_car/icons/Праздничный Санта с шаурмой.png" id="4_wscu0"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g4snf"]
+texture = ExtResource("3_6b7ur")
+modulate_color = Color(0.41215247, 0.41215247, 0.41215247, 1)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pfo1s"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(1920, 1080, 1)
+gravity = Vector3(0, 45, 0)
+scale_min = 0.099999994
+scale_max = 0.099999994
+turbulence_enabled = true
+turbulence_noise_strength = 1.5
+turbulence_noise_scale = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qn6t7"]
+bg_color = Color(0.79199904, 0.79199916, 0.7919989, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ecf3u"]
+bg_color = Color(0.86467505, 0.86467516, 0.864675, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_my4fm"]
+bg_color = Color(0.18000501, 0.1800048, 0.18000507, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8t5w5"]
+bg_color = Color(0.6052747, 0.6052742, 0.6052747, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3fn5g"]
+bg_color = Color(0.86467505, 0.86467516, 0.864675, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n70eh"]
+bg_color = Color(0.86467505, 0.86467516, 0.864675, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5wpfl"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pdcls"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jbcjv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_32mrb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0yc35"]
+
+[node name="shop" type="CanvasLayer" unique_id=1756383859]
+script = ExtResource("1_rqt0u")
+
+[node name="Control" type="Control" parent="." unique_id=2025121680]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="background" type="Panel" parent="Control" unique_id=840670269]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_g4snf")
+
+[node name="saurmist" type="TextureRect" parent="Control" unique_id=1874545474]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -837.0
+offset_top = -613.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("4_wscu0")
+expand_mode = 2
+
+[node name="SnowParticles" type="GPUParticles2D" parent="Control" unique_id=406883898]
+position = Vector2(936, -6)
+amount = 200
+texture = ExtResource("2_f3dbu")
+lifetime = 7.0
+preprocess = 4.0
+visibility_rect = Rect2(-1000, 0, 2000, 1200)
+process_material = SubResource("ParticleProcessMaterial_pfo1s")
+
+[node name="panel_menu" type="Panel" parent="Control" unique_id=2145243331]
+layout_mode = 0
+offset_left = 111.0
+offset_top = 73.0
+offset_right = 769.0
+offset_bottom = 1021.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qn6t7")
+
+[node name="menu" type="Label" parent="Control/panel_menu" unique_id=93395628]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 59
+text = "Menu"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/panel_menu" unique_id=1805015576]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 77.0
+offset_top = 109.0
+offset_right = -77.0
+offset_bottom = -62.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 42
+
+[node name="Button" type="Button" parent="Control/panel_menu/VBoxContainer" unique_id=981373076]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 41
+theme_override_styles/normal = SubResource("StyleBoxFlat_ecf3u")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_my4fm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8t5w5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_3fn5g")
+theme_override_styles/focus = SubResource("StyleBoxFlat_n70eh")
+text = "bmm"
+
+[node name="Button2" type="Button" parent="Control/panel_menu/VBoxContainer" unique_id=1686985860]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 41
+theme_override_styles/normal = SubResource("StyleBoxFlat_ecf3u")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_my4fm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8t5w5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_3fn5g")
+theme_override_styles/focus = SubResource("StyleBoxFlat_n70eh")
+text = "bmw"
+
+[node name="Button3" type="Button" parent="Control/panel_menu/VBoxContainer" unique_id=967117413]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 41
+theme_override_styles/normal = SubResource("StyleBoxFlat_ecf3u")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_my4fm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8t5w5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_3fn5g")
+theme_override_styles/focus = SubResource("StyleBoxFlat_n70eh")
+text = "lada"
+
+[node name="Button4" type="Button" parent="Control/panel_menu/VBoxContainer" unique_id=1613853057]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 41
+theme_override_styles/normal = SubResource("StyleBoxFlat_ecf3u")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_my4fm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8t5w5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_3fn5g")
+theme_override_styles/focus = SubResource("StyleBoxFlat_n70eh")
+text = "mango"
+
+[node name="Button5" type="Button" parent="Control/panel_menu/VBoxContainer" unique_id=964179256]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 41
+theme_override_styles/normal = SubResource("StyleBoxFlat_ecf3u")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_my4fm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8t5w5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_3fn5g")
+theme_override_styles/focus = SubResource("StyleBoxFlat_n70eh")
+text = "cretu"
+
+[node name="Button6" type="Button" parent="Control/panel_menu/VBoxContainer" unique_id=1665679314]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 41
+theme_override_styles/normal = SubResource("StyleBoxFlat_ecf3u")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_my4fm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8t5w5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_3fn5g")
+theme_override_styles/focus = SubResource("StyleBoxFlat_n70eh")
+text = "zaz"
+
+[node name="Button7" type="Button" parent="Control/panel_menu/VBoxContainer" unique_id=2069961099]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 41
+theme_override_styles/normal = SubResource("StyleBoxFlat_ecf3u")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_my4fm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8t5w5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_3fn5g")
+theme_override_styles/focus = SubResource("StyleBoxFlat_n70eh")
+text = "saurma"
+
+[node name="Button8" type="Button" parent="Control/panel_menu/VBoxContainer" unique_id=1315544867]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 41
+theme_override_styles/normal = SubResource("StyleBoxFlat_ecf3u")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_my4fm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8t5w5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_3fn5g")
+theme_override_styles/focus = SubResource("StyleBoxFlat_n70eh")
+text = "kvas"
+
+[node name="money_label" type="Label" parent="Control" unique_id=74272295]
+layout_mode = 0
+offset_left = 1350.0
+offset_top = 80.0
+offset_right = 1658.0
+offset_bottom = 154.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 54
+text = "money:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="msg_label" type="Label" parent="Control" unique_id=1566344326]
+layout_mode = 0
+offset_left = 1199.0
+offset_top = 150.0
+offset_right = 1821.0
+offset_bottom = 467.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button_shop" type="Button" parent="Control" unique_id=498673977]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 769.0
+offset_top = -1080.0
+offset_right = -787.0
+offset_bottom = -995.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 56
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5wpfl")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_pdcls")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_jbcjv")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_32mrb")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_0yc35")
+text = "^"
+
+[connection signal="pressed" from="Control/Button_shop" to="." method="_on_button_shop_pressed"]
